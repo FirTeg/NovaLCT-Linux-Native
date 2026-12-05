@@ -1,0 +1,83 @@
+name: novalct-linux
+arch: amd64
+platform: linux
+version: ${VERSION}
+release: "1"
+section: utils
+priority: optional
+maintainer: NovaLCT Linux Contributors <novalct-linux@localhost>
+description: |
+  Native Linux LED Display Controller Utility (NovaStar Mars 3G).
+  Single Go binary providing both a native Desktop GUI (Fyne) and headless CLI
+  for MSD300, MCTRL300/600/4K, VX-series, and A-series/MRV receiving cards.
+homepage: https://github.com/FirTeg/NovaLCT-Linux-Native
+license: MIT
+
+overrides:
+  deb:
+    depends:
+      - libc6
+      - libgl1
+      - libx11-6
+      - libxcursor1
+      - libxrandr2
+      - libxinerama1
+      - libxi6
+      - libxxf86vm1
+      - libwayland-client0
+      - libwayland-cursor0
+      - libwayland-egl1
+      - libxkbcommon0
+    recommends:
+      - libcap2-bin
+      - udev
+  rpm:
+    depends:
+      - mesa-libGL
+      - libX11
+      - libXcursor
+      - libXrandr
+      - libXinerama
+      - libXi
+      - libXxf86vm
+      - libwayland-client
+      - libwayland-cursor
+      - libwayland-egl
+      - libxkbcommon
+    recommends:
+      - libcap
+      - systemd-udev
+  archlinux:
+    depends:
+      - glibc
+      - libgl
+      - libx11
+      - libxcursor
+      - libxrandr
+      - libxinerama
+      - libxi
+      - libxxf86vm
+      - wayland
+      - libxkbcommon
+
+contents:
+  - src: ./bin/novalct
+    dst: /usr/bin/novalct
+    file_info:
+      mode: 0755
+  - src: ./packaging/udev/60-novastar.rules
+    dst: /usr/lib/udev/rules.d/60-novastar.rules
+    file_info:
+      mode: 0644
+  - src: ./packaging/desktop/novalct-linux.desktop
+    dst: /usr/share/applications/novalct-linux.desktop
+    file_info:
+      mode: 0644
+  - src: ./packaging/desktop/novalct-linux.png
+    dst: /usr/share/icons/hicolor/48x48/apps/novalct-linux.png
+    file_info:
+      mode: 0644
+
+scripts:
+  postinstall: ./packaging/scripts/postinstall.sh
+  postremove: ./packaging/scripts/postremove.sh

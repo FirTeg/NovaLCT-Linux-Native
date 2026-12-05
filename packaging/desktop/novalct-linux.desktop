@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=NovaLCT Linux
+GenericName=LED Display Controller Studio
+Comment=Native Linux LED screen configuration, monitoring and Mars 3G controller utility
+Exec=/usr/bin/novalct
+Icon=novalct-linux
+Terminal=false
+Categories=Utility;HardwareSettings;System;
+Keywords=NovaStar;NovaLCT;LED;MSD300;MCTRL;Mars;Screen;
+StartupNotify=true

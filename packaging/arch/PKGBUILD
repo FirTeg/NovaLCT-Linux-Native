@@ -1,0 +1,25 @@
+# Maintainer: NovaLCT Linux Contributors <novalct-linux@localhost>
+pkgname=novalct-linux
+pkgver=0.6.0
+pkgrel=1
+pkgdesc="Native Linux LED Display Controller Utility (NovaStar Mars 3G — Desktop GUI + CLI)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/novalct-linux/novalct"
+license=('MIT')
+depends=('glibc' 'libgl' 'libx11' 'libxcursor' 'libxrandr' 'libxinerama' 'libxi' 'libxxf86vm' 'wayland' 'libxkbcommon')
+makedepends=('go')
+optdepends=('libcap: non-root Raw Ethernet L2 (AF_PACKET) support')
+install=novalct-linux.install
+
+build() {
+  cd "${startdir}/../.."
+  export CGO_ENABLED=1
+  go build -trimpath -ldflags="-s -w" -o "${srcdir}/novalct" ./cmd/novalct
+}
+
+package() {
+  install -Dm0755 "${srcdir}/novalct" "${pkgdir}/usr/bin/novalct"
+  install -Dm0644 "${startdir}/../udev/60-novastar.rules" "${pkgdir}/usr/lib/udev/rules.d/60-novastar.rules"
+  install -Dm0644 "${startdir}/../desktop/novalct-linux.desktop" "${pkgdir}/usr/share/applications/novalct-linux.desktop"
+  install -Dm0644 "${startdir}/../desktop/novalct-linux.png" "${pkgdir}/usr/share/icons/hicolor/48x48/apps/novalct-linux.png"
+}

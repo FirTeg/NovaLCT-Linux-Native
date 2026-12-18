@@ -1,0 +1,16 @@
+# NovaStar LED Controllers — udev rules for Ubuntu, Debian, Fedora, and Arch Linux
+# Grants desktop session users (systemd TAG+="uaccess") non-root access to USB-Serial & Raw USB controllers.
+
+# FTDI USB-to-UART (MSD300, MCTRL300, MSD600, MCTRL600, MCTRL660, etc.)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6011", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", MODE="0660", TAG+="uaccess"
+
+# Silicon Labs CP210x USB-to-UART (NovaStar Sending Cards & All-in-One Controllers)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea70", MODE="0660", TAG+="uaccess"
+
+# NovaStar Raw USB Bulk-Only Transport (NovaPro HD / VX4S / VX6S — VID 0483, PID 5720)
+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="5720", MODE="0660", TAG+="uaccess"
